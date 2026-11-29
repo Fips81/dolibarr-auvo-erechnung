@@ -416,6 +416,7 @@ $xp = lfx_xpath($xml);
 lfx_assert_eq('FR12ZZZ123456', lfx_xp_str($xp, '//ram:ApplicableHeaderTradeSettlement/ram:CreditorReferenceID'), 'BT-90 ICS');
 lfx_assert_eq('RUM-2026-001', lfx_xp_str($xp, '//ram:SpecifiedTradePaymentTerms/ram:DirectDebitMandateID'), 'BT-89 RUM');
 lfx_assert_eq('FR7611111111111111111111111', lfx_xp_str($xp, '//ram:PayerPartyDebtorFinancialAccount/ram:IBANID'), 'BT-91 IBAN débiteur');
+lfx_assert_eq(0, $xp->query('//ram:AccountName')->length, 'BT-85 absent sans titulaire');
 echo "U11 OK\n";
 
 // ---------------------------------------------------------------------------
@@ -947,7 +948,7 @@ echo "U31 OK\n";
 
 // ---------------------------------------------------------------------------
 $currentTest = 'U32 vendeur allemand Kleinunternehmer (§ 19 UStG) — profil ZUGFeRD/EN16931';
-lfx_reset([], ['iban' => 'DE02120300000000202051', 'bic' => 'BYLADEM1001']);
+lfx_reset([], ['iban' => 'DE02120300000000202051', 'bic' => 'BYLADEM1001', 'owner' => 'Muster GmbH & Co. KG']);
 // Dolibarr conventions for Germany: idprof1 = Steuernummer, idprof2 = Amtsgericht.
 // A Kleinunternehmer has no USt-IdNr, so tva_intra is empty.
 $deSoc = lfx_make_party([
@@ -970,6 +971,8 @@ $w = [];
 $xml = auvoerechnung_build_xml($inv, $deSoc, $w);
 lfx_std_validate($xml, $xsdPath);
 $xp = lfx_xpath($xml);
+// BT-85: account holder from the bank account setup (issue #6), escaped.
+lfx_assert_eq('Muster GmbH & Co. KG', lfx_xp_str($xp, '//ram:PayeePartyCreditorFinancialAccount/ram:AccountName'), 'BT-85 Kontoinhaber (CII)');
 // BT-32: Steuernummer comes from idprof1 (ProfId1DE), never the Amtsgericht in idprof2.
 lfx_assert_eq('151/815/08154', lfx_xp_str($xp, '//ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID="FC"]'), 'BT-32 = Steuernummer (idprof1) sous schemeID FC');
 lfx_assert_eq(0, $xp->query('//ram:SellerTradeParty/ram:SpecifiedLegalOrganization')->length, 'pas de SIREN/BT-30 pour un vendeur allemand');
@@ -1589,7 +1592,7 @@ lfx_reset([
 	'AUVOERECHNUNG_CONTACT_PHONE' => '+49 6772 123456',
 	'AUVOERECHNUNG_PAYMENT_MEANS' => '58',
 	'AUVOERECHNUNG_SKONTO_TERMS' => json_encode(['7' => [['days' => 7, 'percent' => 2]]]),
-], ['iban' => 'DE02120300000000202051', 'bic' => 'BYLADEM1001']);
+], ['iban' => 'DE02120300000000202051', 'bic' => 'BYLADEM1001', 'owner' => 'Muster GmbH']);
 $seller = lfx_make_party([
 	'name' => 'MUSTER GMBH', 'country_code' => 'DE', 'zip' => '56357', 'town' => 'Miehlen',
 	'address' => 'Hauptstr. 1', 'email' => 'rechnung@muster.example', 'phone' => '06772 99',
@@ -1644,6 +1647,7 @@ lfx_assert_eq('HRB 12345', lfx_xp_str($xp, '//cac:AccountingSupplierParty//cac:P
 lfx_assert_eq('MUSTER GMBH', lfx_xp_str($xp, '//cac:AccountingSupplierParty//cac:PartyLegalEntity/cbc:RegistrationName'), 'BT-27');
 lfx_assert_eq('Erika Mustermann', lfx_xp_str($xp, '//cac:AccountingSupplierParty//cac:Contact/cbc:Name'), 'BT-41');
 lfx_assert_eq('DE02120300000000202051', lfx_xp_str($xp, '//cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID'), 'BT-84');
+lfx_assert_eq('Muster GmbH', lfx_xp_str($xp, '//cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:Name'), 'BT-85 Kontoinhaber (UBL)');
 lfx_assert_eq("Zahlbar innerhalb 14 Tagen.\n#SKONTO#TAGE=7#PROZENT=2.00#\n", $xp->query('//cac:PaymentTerms/cbc:Note')->item(0)->textContent ?? null, 'BT-20 Skonto');
 lfx_assert_eq('60.00', lfx_xp_str($xp, '/inv:Invoice/cac:AllowanceCharge/cbc:Amount'), 'BT-92');
 lfx_assert_eq(2, $xp->query('//cac:TaxTotal/cac:TaxSubtotal')->length, 'deux taux');

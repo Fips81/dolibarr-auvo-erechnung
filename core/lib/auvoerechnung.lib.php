@@ -380,7 +380,7 @@ function auvoerechnung_prepare_lines($billableLines, $sign, $invoice, $thirdpart
  *
  * @param object      $db      Handle DB Dolibarr
  * @param object|null $invoice Current invoice (to read fk_account); null = use module setting only
- * @return array ['iban' => string, 'bic' => string] (empty strings if no account is resolved)
+ * @return array ['iban' => string, 'bic' => string, 'owner' => string] (empty strings if no account is resolved)
  */
 function auvoerechnung_get_bank_account($db, $invoice = null)
 {
@@ -388,16 +388,19 @@ function auvoerechnung_get_bank_account($db, $invoice = null)
 		? (int) $invoice->fk_account
 		: getDolGlobalInt('AUVOERECHNUNG_BANK_ACCOUNT');
 	if ($bankAccountId <= 0) {
-		return ['iban' => '', 'bic' => ''];
+		return ['iban' => '', 'bic' => '', 'owner' => ''];
 	}
 	require_once DOL_DOCUMENT_ROOT.'/compta/bank/class/account.class.php';
 	$bankAccount = new Account($db);
 	if ($bankAccount->fetch($bankAccountId) <= 0) {
-		return ['iban' => '', 'bic' => ''];
+		return ['iban' => '', 'bic' => '', 'owner' => ''];
 	}
 	return [
 		'iban' => str_replace(' ', '', (string) $bankAccount->iban),
 		'bic'  => str_replace(' ', '', (string) $bankAccount->bic),
+		// BT-85: account holder ("Kontoinhaber" in the bank account setup);
+		// owner_name since Dolibarr 18, proprio before.
+		'owner' => trim((string) (!empty($bankAccount->owner_name) ? $bankAccount->owner_name : ($bankAccount->proprio ?? ''))),
 	];
 }
 

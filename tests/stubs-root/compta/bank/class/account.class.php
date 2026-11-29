@@ -8,6 +8,7 @@ if (!class_exists('Account')) {
 	{
 		public $iban = '';
 		public $bic = '';
+		public $owner_name = '';
 
 		public function __construct($db)
 		{
@@ -21,6 +22,7 @@ if (!class_exists('Account')) {
 			}
 			$this->iban = $bank['iban'] ?? '';
 			$this->bic = $bank['bic'] ?? '';
+			$this->owner_name = $bank['owner'] ?? '';
 			return 1;
 		}
 	}

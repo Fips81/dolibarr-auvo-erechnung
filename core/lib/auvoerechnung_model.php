@@ -322,6 +322,7 @@ function auvoerechnung_build_model($invoice, $mysoc, &$buildWarnings = [], $opti
 			'means_code'  => $emitPaymentMeans ? $paymentMeans : '',                                  // BT-81
 			'payee_iban'  => $emitPaymentMeans ? (string) ($bank['iban'] ?? '') : '',                 // BT-84
 			'payee_bic'   => $emitPaymentMeans ? (string) ($bank['bic'] ?? '') : '',                  // BT-86
+			'payee_name'  => $emitPaymentMeans ? (string) ($bank['owner'] ?? '') : '',                // BT-85
 			'debtor_iban' => ($emitPaymentMeans && $directDebit !== null) ? $directDebit['debtor_iban'] : '', // BT-91
 			'creditor_id' => ($directDebit !== null) ? $directDebit['ics'] : '',                      // BT-90
 			'mandate_id'  => ($directDebit !== null) ? $directDebit['rum'] : '',                      // BT-89
@@ -762,6 +763,9 @@ function auvoerechnung_model_to_cii($m)
 		if ($pay['payee_iban'] !== '') {
 			$xml .= '      <ram:PayeePartyCreditorFinancialAccount>'."\n";
 			$xml .= '        <ram:IBANID>'.$e($pay['payee_iban']).'</ram:IBANID>'."\n";
+			if ($pay['payee_name'] !== '') {
+				$xml .= '        <ram:AccountName>'.$e($pay['payee_name']).'</ram:AccountName>'."\n"; // BT-85
+			}
 			$xml .= '      </ram:PayeePartyCreditorFinancialAccount>'."\n";
 			if ($pay['payee_bic'] !== '') {
 				$xml .= '      <ram:PayeeSpecifiedCreditorFinancialInstitution>'."\n";
@@ -1100,6 +1104,9 @@ function auvoerechnung_model_to_ubl($m)
 		if ($pay['payee_iban'] !== '') {
 			$xml .= '    <cac:PayeeFinancialAccount>'."\n";
 			$xml .= '      <cbc:ID>'.$e($pay['payee_iban']).'</cbc:ID>'."\n";                            // BT-84
+			if ($pay['payee_name'] !== '') {
+				$xml .= '      <cbc:Name>'.$e($pay['payee_name']).'</cbc:Name>'."\n";                      // BT-85
+			}
 			if ($pay['payee_bic'] !== '') {
 				$xml .= '      <cac:FinancialInstitutionBranch>'."\n";
 				$xml .= '        <cbc:ID>'.$e($pay['payee_bic']).'</cbc:ID>'."\n";                       // BT-86

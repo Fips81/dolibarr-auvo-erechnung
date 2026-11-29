@@ -270,6 +270,7 @@ Details und noch fehlende Teile: [docs/LIMITATIONS.md](docs/LIMITATIONS.md#xrech
 | BT-157 Standard item ID | Barcode des Produkts, wenn er eine gültige GTIN/EAN ist (8, 12, 13 oder 14 Stellen mit Prüfziffer), Schema `0160` |
 | BT-151 CategoryCode | Kontextabhängig berechnet (S / K / AE / G / E) |
 | IBAN / BIC | Auf der Rechnung gewähltes Bankkonto, sonst das in den Moduleinstellungen gewählte |
+| BT-85 Kontoinhaber | Feld „Kontoinhaber“ dieses Bankkontos; leer = nicht im XML |
 
 ### Unterstützte Rechnungstypen
 
@@ -565,6 +566,10 @@ php tests/run-tests.php   # exit 0 = OK, 1 = Fehlschlag
 ## Changelog
 
 > Hinweis: Das Modul hieß früher LemonFacturX, AuvoZugferd und DoliZUGFeRD. In älteren Einträgen sind Klassen-, Konstanten-, Datei- und Repo-Namen an die heutigen Namen (`auvoerechnung`, `AUVOERECHNUNG_*`) angepasst.
+
+### In Arbeit
+
+- **Kontoinhaber im XML (BT-85):** Das Feld „Kontoinhaber“ des verwendeten Bankkontos steht jetzt im Zahlungsblock (CII `AccountName`, UBL `cbc:Name`). Banking-Programme gleichen den Empfängernamen damit ab. Ist das Feld leer, fehlt BT-85 wie bisher. Gemeldet in Issue #6.
 
 ### 5.4.0 — Leistungszeitraum je Position, Rückmeldung beim Neu-Erzeugen (November 2026)
 
