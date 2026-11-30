@@ -567,7 +567,7 @@ php tests/run-tests.php   # exit 0 = OK, 1 = Fehlschlag
 
 > Hinweis: Das Modul hieß früher LemonFacturX, AuvoZugferd und DoliZUGFeRD. In älteren Einträgen sind Klassen-, Konstanten-, Datei- und Repo-Namen an die heutigen Namen (`auvoerechnung`, `AUVOERECHNUNG_*`) angepasst.
 
-### In Arbeit
+### 5.4.1 — Kontoinhaber im XML (November 2026)
 
 - **Kontoinhaber im XML (BT-85):** Das Feld „Kontoinhaber“ des verwendeten Bankkontos steht jetzt im Zahlungsblock (CII `AccountName`, UBL `cbc:Name`). Banking-Programme gleichen den Empfängernamen damit ab. Ist das Feld leer, fehlt BT-85 wie bisher. Gemeldet in Issue #6.
 
