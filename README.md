@@ -1,6 +1,6 @@
 # AuVo E-Rechnung
 
-[![Neueste Version](https://img.shields.io/github/v/release/Fips81/dolibarr-auvo-erechnung?label=version&sort=semver)](https://github.com/Fips81/dolibarr-auvo-erechnung/releases/latest)
+[![Neueste Version](https://img.shields.io/github/v/release/auvo-erp/dolibarr-auvo-erechnung?label=version&sort=semver)](https://github.com/auvo-erp/dolibarr-auvo-erechnung/releases/latest)
 
 **E-Rechnungen für Dolibarr**: Das Modul erzeugt aus jeder Kundenrechnung automatisch eine **ZUGFeRD-Rechnung im Profil EN16931 (COMFORT)**, also eine PDF/A-3 mit eingebettetem CrossIndustryInvoice-XML. Dieses Format heißt in Frankreich **Factur-X** und ist dort identisch. Für öffentliche Auftraggeber und Kunden, die es verlangen, erzeugt das Modul zusätzlich eine **XRechnung 3.0** als eigene XML-Datei (siehe [XRechnung](#xrechnung)).
 
@@ -34,7 +34,7 @@ Das Modul arbeitet mit den **aktuellen Fassungen** der deutschen und französisc
 ## Installation
 
 1. **Das Archiv der letzten Release herunterladen** von
-   [github.com/Fips81/dolibarr-auvo-erechnung/releases/latest](https://github.com/Fips81/dolibarr-auvo-erechnung/releases/latest).
+   [github.com/auvo-erp/dolibarr-auvo-erechnung/releases/latest](https://github.com/auvo-erp/dolibarr-auvo-erechnung/releases/latest).
 
    Das an die Release angehängte Asset `module_auvoerechnung-X.Y.Z.zip` herunterladen (und **nicht** den
    "Download ZIP"-Button des Quellcodes — siehe Warnung weiter unten).
@@ -75,7 +75,7 @@ Die ZUGFeRD-Einbettung beim Erzeugen der PDF braucht kein eigenes Recht. Neue Be
 > a website or a page that does not exists"* beim Öffnen der Modul-Konfigurationsseite).
 > Laden Sie das ZIP-Asset der Release herunter, oder klonen Sie direkt in einen Ordner
 > namens `auvoerechnung`
-> (`git clone https://github.com/Fips81/dolibarr-auvo-erechnung.git auvoerechnung`) – das Repo
+> (`git clone https://github.com/auvo-erp/dolibarr-auvo-erechnung.git auvoerechnung`) – das Repo
 > heißt `dolibarr-auvo-erechnung`, der Modulordner muss aber `auvoerechnung` heißen.
 
 ## Update
@@ -189,7 +189,7 @@ Seit 3.8.0 klinkt sich das Modul auch in den Hook `afterODTCreation` (Kontext `o
 
 **Best-Effort**-Verhalten: fehlt eine dieser Voraussetzungen (Konvertierung deaktiviert, PDF/A nicht erzwungen, PDF nicht auffindbar, LibreOffice fehlt), **injiziert das Modul nicht**, behält die klassische PDF/ODT und zeigt eine **klare Warnung** mit der zu setzenden Konstante — nie eine Fatal Error oder eine beschädigte PDF. Der Strikt-Modus (`AUVOERECHNUNG_STRICT_MODE`) macht aus dieser Warnung einen blockierenden Fehler, wie beim TCPDF-Ablauf.
 
-> **Status** — die Injektionskette wurde **intern auf LibreOffice 7.4 validiert** (die von LibreOffice erzeugte PDF/A-1 wird von der Injektionsbibliothek (FPDI) gelesen, das ZUGFeRD/Factur-X wird darin eingebettet, der Handler `afterODTCreation` leitet die richtige PDF ab und injiziert) **und unter realen Bedingungen**: ein Nutzer hat die Erzeugung einer Rechnung über ein ODT-Template auf seinem Dolibarr bestätigt, mit dem Factur-X-XML in der PDF vorhanden (Haupt-Factur-X + 2. PDF Chorus). Bei unterschiedlichen Vorlagen (`.odt`/`.ods`) bleibt es ratsam, die PDF mit einem Factur-X-Validator zu prüfen (Button **ZUGFeRD prüfen** der Rechnungskarte, oder ein Online-Validator wie FNFE-MPE), um das PDF/A-3-Niveau zu bestätigen. Probleme bitte als [GitHub-Issue](https://github.com/Fips81/dolibarr-auvo-erechnung/issues) melden (Sicherheitslücken vertraulich, siehe [SECURITY.md](SECURITY.md)).
+> **Status** — die Injektionskette wurde **intern auf LibreOffice 7.4 validiert** (die von LibreOffice erzeugte PDF/A-1 wird von der Injektionsbibliothek (FPDI) gelesen, das ZUGFeRD/Factur-X wird darin eingebettet, der Handler `afterODTCreation` leitet die richtige PDF ab und injiziert) **und unter realen Bedingungen**: ein Nutzer hat die Erzeugung einer Rechnung über ein ODT-Template auf seinem Dolibarr bestätigt, mit dem Factur-X-XML in der PDF vorhanden (Haupt-Factur-X + 2. PDF Chorus). Bei unterschiedlichen Vorlagen (`.odt`/`.ods`) bleibt es ratsam, die PDF mit einem Factur-X-Validator zu prüfen (Button **ZUGFeRD prüfen** der Rechnungskarte, oder ein Online-Validator wie FNFE-MPE), um das PDF/A-3-Niveau zu bestätigen. Probleme bitte als [GitHub-Issue](https://github.com/auvo-erp/dolibarr-auvo-erechnung/issues) melden (Sicherheitslücken vertraulich, siehe [SECURITY.md](SECURITY.md)).
 >
 > **Aktivierung**: dieser neue Hook-Kontext wird erst nach **Deaktivierung/Reaktivierung** des Moduls berücksichtigt (die Deaktivierung löscht keine Daten).
 
@@ -518,9 +518,9 @@ Jeder nicht behandelte Fall (Multiwährung, lokale Steuern, Baufortschritt, Selb
 
 ## Validierung und Tests
 
-**Wo sind die Tests?** `tests/` und `demo/` liegen nur im [GitHub-Repository](https://github.com/Fips81/dolibarr-auvo-erechnung), nicht im Release-ZIP: Das Installationspaket enthält keine Entwicklerwerkzeuge. Nachvollziehen lässt sich die Prüfung auf zwei Wegen:
+**Wo sind die Tests?** `tests/` und `demo/` liegen nur im [GitHub-Repository](https://github.com/auvo-erp/dolibarr-auvo-erechnung), nicht im Release-ZIP: Das Installationspaket enthält keine Entwicklerwerkzeuge. Nachvollziehen lässt sich die Prüfung auf zwei Wegen:
 
-- **Ohne Installation:** unter [Actions](https://github.com/Fips81/dolibarr-auvo-erechnung/actions/workflows/ci.yml) einen Lauf öffnen, Schritt „Official KoSIT validation“. Dort steht jede geprüfte Datei mit dem Urteil des KoSIT-Validators (`ACCEPTABLE`/`REJECTED`) und allen Meldungen.
+- **Ohne Installation:** unter [Actions](https://github.com/auvo-erp/dolibarr-auvo-erechnung/actions/workflows/ci.yml) einen Lauf öffnen, Schritt „Official KoSIT validation“. Dort steht jede geprüfte Datei mit dem Urteil des KoSIT-Validators (`ACCEPTABLE`/`REJECTED`) und allen Meldungen.
 - **Selbst prüfen:** Repository klonen und `bash tests/kosit-validate.sh` ausführen (Java 11+); die Unit-Tests mit `php tests/unit-tests.php` laufen ohne Dolibarr.
 
 Die Testdokumente sind künstliche Rechnungen, die alle unterstützten Fälle abdecken. Eigene Rechnungen lassen sich zusätzlich mit dem [KoSIT-Validator](https://github.com/itplr-kosit/validator) oder einem Online-Validator prüfen: Die XRechnung lässt sich auf der Rechnung herunterladen, das ZUGFeRD-XML steckt in der PDF (auslesbar z. B. mit dem [Stapelexport](#stapelexport)), und die Testrechnung auf der Einstellungsseite bietet beide Dateien zum Download an.
@@ -698,7 +698,7 @@ Fork, umbenannt von LemonFacturX zu AuvoZugferd (siehe [Lizenz](#lizenz) für di
 
 ### 3.9.2 (Juli 2026)
 
-**Das Bankkonto des XML folgt dem der Rechnung** ([issue #16](https://github.com/Fips81/dolibarr-auvo-erechnung/issues/16)). Das Modul veröffentlichte stets den in der Konfiguration fest eingestellten IBAN/BIC, auch wenn auf Tiers- oder Rechnungsebene ein anderes Konto gewählt war (die PDF zeigte dagegen das richtige) — daher ein inkonsistenter IBAN zwischen PDF und XML. Die Auflösungsreihenfolge ist nun: **auf der Rechnung gewähltes Konto (`fk_account`) → in der Modulkonfiguration eingestelltes Konto (Rückfall)**. Abwärtskompatibel: ohne Konto auf der Rechnung bleibt das bisherige Verhalten erhalten.
+**Das Bankkonto des XML folgt dem der Rechnung** ([issue #16](https://github.com/auvo-erp/dolibarr-auvo-erechnung/issues/16)). Das Modul veröffentlichte stets den in der Konfiguration fest eingestellten IBAN/BIC, auch wenn auf Tiers- oder Rechnungsebene ein anderes Konto gewählt war (die PDF zeigte dagegen das richtige) — daher ein inkonsistenter IBAN zwischen PDF und XML. Die Auflösungsreihenfolge ist nun: **auf der Rechnung gewähltes Konto (`fk_account`) → in der Modulkonfiguration eingestelltes Konto (Rückfall)**. Abwärtskompatibel: ohne Konto auf der Rechnung bleibt das bisherige Verhalten erhalten.
 
 ### 3.9.1 (Juli 2026)
 
@@ -845,8 +845,8 @@ Chorus-Pro-Korrektur — gesetzliche Kennung **SIRET** (statt SIREN) in `Specifi
 
 ### 2.0.2 (Mai 2026)
 
-- **Windows-Kompatibilität** ([#4](https://github.com/Fips81/dolibarr-auvo-erechnung/issues/4), [PR #5](https://github.com/Fips81/dolibarr-auvo-erechnung/pull/5) von [@Charlymd](https://github.com/Charlymd)): temporäres XML in `DOL_DATA_ROOT/facturx/temp/`, Regex `AUVOERECHNUNG_PHP_CLI_PATH` erweitert.
-- **Kleinunternehmerregelung** ([#6](https://github.com/Fips81/dolibarr-auvo-erechnung/issues/6)): Kategorie `E` (statt `O`), SIREN als `SpecifiedTaxRegistration schemeID="FC"` veröffentlicht (BR-CO-26/BR-E-09).
+- **Windows-Kompatibilität** ([#4](https://github.com/auvo-erp/dolibarr-auvo-erechnung/issues/4), [PR #5](https://github.com/auvo-erp/dolibarr-auvo-erechnung/pull/5) von [@Charlymd](https://github.com/Charlymd)): temporäres XML in `DOL_DATA_ROOT/facturx/temp/`, Regex `AUVOERECHNUNG_PHP_CLI_PATH` erweitert.
+- **Kleinunternehmerregelung** ([#6](https://github.com/auvo-erp/dolibarr-auvo-erechnung/issues/6)): Kategorie `E` (statt `O`), SIREN als `SpecifiedTaxRegistration schemeID="FC"` veröffentlicht (BR-CO-26/BR-E-09).
 
 ### 2.0.1 (Mai 2026)
 
@@ -870,4 +870,4 @@ Dieses Modul steht unter der Lizenz [GPLv3](https://www.gnu.org/licenses/gpl-3.0
 
 ## Über dieses Projekt
 
-AuVo E-Rechnung wird von auvo-design gepflegt und steht allen Dolibarr-Nutzern frei zur Verfügung. Ursprüngliche Basis entwickelt von [Lemon](https://hellolemon.fr) als LemonFacturX. Fehler und Wünsche bitte als [GitHub-Issue](https://github.com/Fips81/dolibarr-auvo-erechnung/issues) melden; Kontakt: r.vogel@auvo-design.de
+AuVo E-Rechnung wird von auvo-design gepflegt und steht allen Dolibarr-Nutzern frei zur Verfügung. Ursprüngliche Basis entwickelt von [Lemon](https://hellolemon.fr) als LemonFacturX. Fehler und Wünsche bitte als [GitHub-Issue](https://github.com/auvo-erp/dolibarr-auvo-erechnung/issues) melden; Kontakt: r.vogel@auvo-design.de

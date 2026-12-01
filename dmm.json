@@ -6,7 +6,7 @@
   "author": "auvo-design",
   "url": "https://auvo-design.de",
   "license": "GPL-3.0-or-later",
-  "repository": "Fips81/dolibarr-auvo-erechnung",
+  "repository": "auvo-erp/dolibarr-auvo-erechnung",
   "branch": "main",
   "dolibarr_module_id": 194202,
   "compatibility": {

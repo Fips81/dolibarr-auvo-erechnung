@@ -2884,7 +2884,7 @@ function auvoerechnung_check_latest_release($db, $currentVersion)
 		$latest = null;
 		$htmlUrl = '';
 		if (function_exists('curl_init')) {
-			$url = 'https://api.github.com/repos/Fips81/dolibarr-auvo-erechnung/releases/latest';
+			$url = 'https://api.github.com/repos/auvo-erp/dolibarr-auvo-erechnung/releases/latest';
 			$ch = curl_init($url);
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 			curl_setopt($ch, CURLOPT_USERAGENT, 'AuvoERechnung-UpdateCheck');
@@ -2902,8 +2902,8 @@ function auvoerechnung_check_latest_release($db, $currentVersion)
 					$latest  = ltrim($data['tag_name'], 'v');
 					$htmlUrl = $data['html_url'] ?? '';
 					// Defensive validation: accept only an official github.com URL for this repository.
-					if (!preg_match('#^https://github\.com/Fips81/dolibarr-auvo-erechnung/#', $htmlUrl)) {
-						$htmlUrl = 'https://github.com/Fips81/dolibarr-auvo-erechnung/releases';
+					if (!preg_match('#^https://github\.com/auvo-erp/dolibarr-auvo-erechnung/#', $htmlUrl)) {
+						$htmlUrl = 'https://github.com/auvo-erp/dolibarr-auvo-erechnung/releases';
 					}
 				}
 			}
