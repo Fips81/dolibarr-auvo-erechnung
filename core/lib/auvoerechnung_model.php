@@ -469,6 +469,11 @@ function auvoerechnung_build_party_model($role, $party, $email, $legalIdMode = '
 	// BT-29/BT-46 with ISO 6523 scheme (0009 = SIRET), except in Chorus profile.
 	$globalId = (!$chorus && !empty($siret14)) ? ['scheme' => '0009', 'id' => $siret14] : null;
 
+	// BT-46: buyer identifier = the customer code in Dolibarr (code_client), without a scheme. The buyer has at
+	// most one identifier (BT-46 0..1, UBL-SR-16 "Buyer identifier shall occur maximum once"), so a SIRET in
+	// GlobalID wins.
+	$buyerId = ($role === 'Buyer' && $globalId === null) ? trim((string) ($party->code_client ?? '')) : '';
+
 	// BT-30/BT-47: SIRET (Chorus), otherwise SIREN, otherwise commercial register
 	// German case; no schemeID is emitted because this registry has no ISO 6523 code.
 	$legalId = null;
@@ -517,7 +522,7 @@ function auvoerechnung_build_party_model($role, $party, $email, $legalIdMode = '
 	return [
 		'role'      => $role,
 		'name'      => (string) ($party->name ?? ''),           // BT-27 / BT-44
-		'id'        => $sellerId,                               // BT-29 without scheme
+		'id'        => ($role === 'Seller') ? $sellerId : $buyerId, // BT-29 / BT-46 without scheme
 		'global_id' => $globalId,                               // BT-29 / BT-46 with scheme
 		'legal_id'  => $legalId,                                // BT-30 / BT-47
 		'contact'   => $contact,                                // BG-6 / BG-9
@@ -1255,7 +1260,7 @@ function auvoerechnung_ubl_party($p, $creditorId = '')
 	}
 	$ids = [];
 	if ($p['id'] !== '') {
-		$ids[] = ['', $p['id']];                                       // BT-29 without scheme
+		$ids[] = ['', $p['id']];                                       // BT-29 / BT-46 without scheme
 	}
 	if ($p['global_id'] !== null) {
 		$ids[] = [$p['global_id']['scheme'], $p['global_id']['id']];   // BT-29/46 with scheme

@@ -2329,6 +2329,55 @@ if (DIRECTORY_SEPARATOR === '/' && function_exists('exec')) {
 echo "U57 OK\n";
 
 // ---------------------------------------------------------------------------
+$currentTest = 'U58 Kundennummer des Käufers (BT-46) = code client';
+lfx_reset([
+	'AUVOERECHNUNG_CONTACT_NAME' => 'Erika Mustermann',
+	'AUVOERECHNUNG_CONTACT_PHONE' => '+49 6772 123456',
+	'AUVOERECHNUNG_PAYMENT_MEANS' => '58',
+], ['iban' => 'DE02120300000000202051', 'bic' => 'BYLADEM1001']);
+$bt46Seller = lfx_make_party(['name' => 'KLEIN DESIGN', 'country_code' => 'DE', 'zip' => '56357', 'town' => 'Miehlen', 'address' => 'Weg 2',
+	'email' => 'info@klein.example', 'tva_intra' => '', 'idprof1' => '22/180/80394', 'idprof2' => '', 'tva_assuj' => 0]);
+$bt46Buyer = lfx_make_party(['name' => 'Beispiel GmbH', 'country_code' => 'DE', 'zip' => '10115', 'town' => 'Berlin', 'address' => 'Musterstraße 5',
+	'email' => 'buchhaltung@beispiel.example', 'tva_intra' => 'DE123456789', 'idprof1' => '', 'idprof2' => '', 'code_client' => ' CU2612-00042 ']);
+$inv = new LfxFakeInvoice();
+$inv->ref = 'RE2026-0458';
+$inv->ref_client = 'BE-2026-118'; // BT-10, needed by XRechnung (BR-DE-15)
+$inv->thirdparty = $bt46Buyer;
+$inv->lines = [lfx_make_line(400.00, 0.0, 0.00, 1.0, 'Gestaltung', 1)];
+$inv->total_ht = 400.00;
+$inv->total_tva = 0.00;
+$inv->total_ttc = 400.00;
+foreach (['zugferd' => [], 'xrechnung' => ['profile' => 'xrechnung']] as $label => $opt) {
+	$w = [];
+	$xml = auvoerechnung_build_xml($inv, $bt46Seller, $w, $opt);
+	lfx_std_validate($xml, $xsdPath);
+	$xp = lfx_xpath($xml);
+	lfx_assert_eq('CU2612-00042', lfx_xp_str($xp, '//ram:BuyerTradeParty/ram:ID'), $label.' : BT-46 = code client (espaces retirés)');
+	lfx_assert_eq(0, $xp->query('//ram:BuyerTradeParty/ram:GlobalID')->length, $label.' : BT-46 sans schéma, pas de GlobalID');
+	lfx_assert_eq('22/180/80394', lfx_xp_str($xp, '//ram:SellerTradeParty/ram:ID'), $label.' : BT-29 du vendeur inchangé');
+	lfx_dump('bt46-kundennummer-'.$label, $xml);
+}
+$ubl = auvoerechnung_build_xrechnung($inv, $bt46Seller, $w, [], 'ubl')['xml'];
+lfx_assert(auvoerechnung_validate_xsd($ubl, dirname(__DIR__)) === null, 'XSD UBL avec BT-46');
+$xpu = lfx_ubl_xpath($ubl);
+lfx_assert_eq(1, $xpu->query('//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification')->length, 'UBL : un seul BT-46 (UBL-SR-16)');
+lfx_assert_eq('CU2612-00042', lfx_xp_str($xpu, '//cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID'), 'UBL : BT-46 = code client');
+lfx_dump('bt46-kundennummer-ubl', $ubl);
+// Without a customer code: no BT-46 (as before).
+$noCode = clone $bt46Buyer;
+$noCode->code_client = '';
+$inv->thirdparty = $noCode;
+lfx_assert_eq(0, lfx_xpath(auvoerechnung_build_xml($inv, $bt46Seller, $w))->query('//ram:BuyerTradeParty/ram:ID')->length, 'sans code client : pas de BT-46');
+// French buyer with SIRET: the SIRET stays the one BT-46 (GlobalID 0009), the customer code is not added.
+$frBuyer = lfx_make_party(['name' => 'CLIENT SARL', 'country_code' => 'FR', 'zip' => '75001', 'town' => 'Paris', 'address' => '1 rue Exemple',
+	'email' => 'compta@client.example', 'tva_intra' => 'FR44732829320', 'idprof1' => '732829320', 'idprof2' => '73282932000074', 'code_client' => 'CU2612-00043']);
+$inv->thirdparty = $frBuyer;
+$xpf = lfx_xpath(auvoerechnung_build_xml($inv, $bt46Seller, $w));
+lfx_assert_eq('73282932000074', lfx_xp_str($xpf, '//ram:BuyerTradeParty/ram:GlobalID[@schemeID="0009"]'), 'acheteur FR : BT-46 = SIRET');
+lfx_assert_eq(0, $xpf->query('//ram:BuyerTradeParty/ram:ID')->length, 'acheteur FR avec SIRET : pas de code client en plus');
+echo "U58 OK\n";
+
+// ---------------------------------------------------------------------------
 echo "\n=== Résultat ===\n";
 echo "Passed : $passed\n";
 echo "Failed : $failed\n";

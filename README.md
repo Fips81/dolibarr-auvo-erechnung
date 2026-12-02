@@ -246,7 +246,7 @@ Details und noch fehlende Teile: [docs/LIMITATIONS.md](docs/LIMITATIONS.md#xrech
 | Verkäufer / Käufer | `$mysoc` / `$invoice->thirdparty` |
 | BG-6 Seller contact | nur XRechnung: Ansprechpartner aus den Moduleinstellungen, sonst Ersteller der Rechnung; Telefon/E-Mail ersatzweise von der Firma |
 | BT-29 Seller identifier | „Unsere Lieferantennummer beim Kunden“ (Feld am Geschäftspartner); sonst bei Verkäufer in Deutschland ohne USt-IdNr. und ohne Handelsregisternummer die Steuernummer (BR-CO-26); Frankreich: SIRET (`idprof2`) als `GlobalID` schemeID 0009 |
-| BT-46 Buyer identifier | Frankreich: SIRET (`idprof2`) als `GlobalID` schemeID 0009 |
+| BT-46 Buyer identifier | Kunden-Code des Kunden (`code_client`, Kundenkarte), ohne schemeID; Frankreich: SIRET (`idprof2`) als `GlobalID` schemeID 0009, dann ohne Kunden-Code (BT-46 nur einmal) |
 | BT-30/BT-47 Legal registration | Frankreich: SIREN (`idprof1`, sonst aus der SIRET abgeleitet), schemeID 0002; Verkäufer in Deutschland: Handelsregisternummer (`idprof3`) |
 | BT-31 VAT identifier | `tva_intra`, nur wenn es mit einem Ländercode beginnt (BR-CO-09) |
 | BT-32 Tax registration | ohne USt-IdNr.: Deutschland Steuernummer (`idprof1`, Feld „Steuernummer“), Frankreich SIREN, jeweils `schemeID="FC"` |
@@ -566,6 +566,10 @@ php tests/run-tests.php   # exit 0 = OK, 1 = Fehlschlag
 ## Changelog
 
 > Hinweis: Das Modul hieß früher LemonFacturX, AuvoZugferd und DoliZUGFeRD. In älteren Einträgen sind Klassen-, Konstanten-, Datei- und Repo-Namen an die heutigen Namen (`auvoerechnung`, `AUVOERECHNUNG_*`) angepasst.
+
+### 5.4.2 (in Arbeit)
+
+- **Kundennummer des Käufers (BT-46):** Der Kunden-Code des Kunden aus Dolibarr (Kundenkarte → Kunden-Code) steht jetzt als Käuferkennung im XML (CII `BuyerTradeParty/ram:ID`, UBL `PartyIdentification`). Bei einem französischen Kunden mit SIRET bleibt die SIRET die Käuferkennung. Ist kein Kunden-Code vergeben, fehlt BT-46 wie bisher. Gemeldet in Issue #7.
 
 ### 5.4.1 — Kontoinhaber im XML (November 2026)
 
