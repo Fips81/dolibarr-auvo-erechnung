@@ -8,6 +8,17 @@ Für Verkäufer in Deutschland gibt es deutsche Befreiungsgründe (§ 19 UStG, R
 
 Ein Fork von [LemonFacturX](https://hellolemon.fr) (Lemon, Webagentur aus Clermont-Ferrand), weiterentwickelt und für den Einsatz in Deutschland angepasst von [auvo-design](https://auvo-design.de) — siehe [Lizenz](#lizenz). Frühere Namen: AuvoZugferd (bis 3.9.x), DoliZUGFeRD (4.0.x).
 
+> [!WARNING]
+> **In aktiver Entwicklung – keine Gewähr, keine Haftung.**
+> Dieses Modul kann Fehler enthalten. Es wird **ohne jede Gewährleistung für die Korrektheit,
+> Vollständigkeit oder rechtliche Zulässigkeit** der erzeugten E-Rechnungen bereitgestellt. Eine **Haftung für
+> Schäden** aus der Nutzung – insbesondere für abgelehnte oder fehlerhafte Rechnungen, verspätete Zahlungen oder
+> Nachforderungen – ist **ausgeschlossen, soweit gesetzlich zulässig**; es gelten die Gewährleistungs- und
+> Haftungsausschlüsse der GPL-3.0 (Abschnitte 15 und 16).
+>
+> Das Modul ersetzt keine Steuer- oder Rechtsberatung. Erzeugte Rechnungen vor dem Versand prüfen (z. B. mit
+> „XML prüfen“ oder einem Validator); die Verantwortung für ordnungsgemäße Rechnungen liegt beim Rechnungssteller.
+
 > AuVo E-Rechnung ist ein unabhängiges Modul für Dolibarr. Es ist kein offizielles Produkt des Forums elektronische Rechnung Deutschland (FeRD), der Dolibarr Foundation oder von Lemon und wird von diesen nicht unterstützt. ZUGFeRD, Factur-X, XRechnung und Dolibarr sind Namen bzw. Marken ihrer jeweiligen Inhaber.
 
 ## Unterstützte Standards (Stand Oktober 2026)
